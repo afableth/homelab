@@ -18,6 +18,15 @@ services:
       - "/home/poske/.local/share/memos:/var/opt/memos"
     restart: unless-stopped
 
+  opencode:
+    image: ghcr.io/anomalyco/opencode:2.5.1
+    command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
+    volumes:
+      - "/home/poske/.local/share/opencode:/root/.local/share/opencode"
+      - "/home/poske/.config/opencode:/root/.config/opencode"
+    ports:
+      - "4096:4096"
+
 networks:
   homelab:
     driver: bridge
