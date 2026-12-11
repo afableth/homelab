@@ -23,7 +23,7 @@ services:
     command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
     volumes:
       - "/home/poske/.local/share/opencode:/root/.local/share/opencode"
-      - "/home/poske/.config/opencode:/root/.config/opencode"
+      - "/etc/my-server/opencode:/root/.config/opencode"
     ports:
       - "4096:4096"
 

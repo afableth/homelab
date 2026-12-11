@@ -11,6 +11,7 @@
   };
 
   environment.etc."my-server/compose.yaml".source = ./compose.yaml;
+  environment.etc."my-server/opencode.jsonc".source = ./opencode.jsonc;
   environment.etc."my-server/ddg-mcp".source = ddg-mcp-src;
   systemd.services.my-server = {
     description = "Auto start compose";
