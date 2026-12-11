@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "llama-cpp": {
+      "settings": {
+        "baseURL": "http://rtx5070:8080/v1",
+      },
+    },
+  },
+}
