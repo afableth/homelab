@@ -7,8 +7,8 @@
       url = "github:nlewo/comin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ddg-mcp-src = {
-      url = "github:nickclyde/duckduckgo-mcp-server";
+    nanobot = {
+      url = "github:HKUDS/nanobot";
       flake = false;
     };
   };
@@ -18,7 +18,7 @@
       self,
       nixpkgs,
       comin,
-      ddg-mcp-src,
+      nanobot,
       ...
     }:
     let
@@ -34,7 +34,7 @@
           comin.nixosModules.comin
         ];
         specialArgs = {
-          inherit ddg-mcp-src;
+          inherit nanobot;
         };
       };
 

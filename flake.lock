@@ -22,22 +22,6 @@
         "type": "github"
       }
     },
-    "ddg-mcp-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1788546477,
-        "narHash": "sha256-wI6Q4lBZYzU4VORLwGZowv8D5UfhKaMeqBIQ7u6eRxc=",
-        "owner": "nickclyde",
-        "repo": "duckduckgo-mcp-server",
-        "rev": "8182af3f2295017ca90527a924f48147fbf18d5b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nickclyde",
-        "repo": "duckduckgo-mcp-server",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -51,6 +35,22 @@
       "original": {
         "owner": "NixOS",
         "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "nanobot": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797086679,
+        "narHash": "sha256-8L1ZMqpJ8CyTxY8JnaVGYb9dA7ZbqT7HRm3BOKrNcAE=",
+        "owner": "HKUDS",
+        "repo": "nanobot",
+        "rev": "584e9909721f1c5e1f0054f05c7d3b6dbfb6ca13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "HKUDS",
+        "repo": "nanobot",
         "type": "github"
       }
     },
@@ -89,7 +89,7 @@
     "root": {
       "inputs": {
         "comin": "comin",
-        "ddg-mcp-src": "ddg-mcp-src",
+        "nanobot": "nanobot",
         "nixpkgs": "nixpkgs_2"
       }
     },

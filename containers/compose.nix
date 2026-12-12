@@ -1,6 +1,6 @@
 {
   pkgs,
-  ddg-mcp-src,
+  nanobot,
   ...
 }:
 
@@ -11,7 +11,7 @@
   };
 
   environment.etc."my-server/compose.yaml".source = ./compose.yaml;
-  environment.etc."my-server/ddg-mcp".source = ddg-mcp-src;
+  environment.etc."my-server/nanobot".source = nanobot;
   systemd.services.my-server = {
     description = "Auto start compose";
     wantedBy = [ "multi-user.target" ];
