@@ -29,6 +29,17 @@ services:
       - "/home/poske/.local/share/memos:/var/opt/memos"
     restart: unless-stopped
 
+  radicale:
+    image: ghcr.io/kozea/radicale:latest
+    user: root
+    container_name: radicale
+    ports:
+      - "5232:5232"
+    volumes:
+      - "~/.radicale/config:/etc/radicale"
+      - "~/.radicale/data:/var/lib/radicale"
+    restart: unless-stopped
+
   nanobot-gateway:
     container_name: nanobot-gateway
     <<: *common-config
