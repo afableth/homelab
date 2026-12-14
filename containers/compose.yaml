@@ -42,7 +42,8 @@ services:
 
   whisper:
     image: ghcr.io/ggml-org/whisper.cpp:main-cuda
-    command: ["whisper-server", "--host", "0.0.0.0", "-m", "/models/ggml-base.bin"]
+    entrypoint: ["./build/bin/whisper-server"]
+    command: ["--host", "0.0.0.0", "-m", "/models/ggml-base.bin"]
     container_name: whisper
     ports:
       - "8080:8080"
