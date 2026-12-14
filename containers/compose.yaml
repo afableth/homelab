@@ -77,6 +77,21 @@ services:
     stdin_open: true
     tty: true
 
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: tailscale
+    hostname: nanobot
+    environment:
+      - TS_STATE_DIR=/var/lib/tailscale
+    env_file:
+      - .env
+    volumes:
+      - ./tailscale-state:/var/lib/tailscale
+    cap_add:
+      - net_admin
+      - net_raw
+    restart: unless-stopped
+
 networks:
   homelab:
     driver: bridge
