@@ -43,7 +43,7 @@ services:
   whisper:
     image: ghcr.io/ggml-org/whisper.cpp:main-cuda
     entrypoint: ["./build/bin/whisper-server"]
-    command: ["--host", "0.0.0.0", "-m", "/models/ggml-large-v3-turbo-q5_0.bin"]
+    command: ["--host", "0.0.0.0", "-m", "/models/ggml-large-v3-turbo-q5_0.bin", "--inference-path", "/v1/audio/transcriptions", "--convert"]
     container_name: whisper
     ports:
       - "8080:8080"
