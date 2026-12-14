@@ -40,6 +40,17 @@ services:
       - "~/.radicale/data:/var/lib/radicale"
     restart: unless-stopped
 
+  whisper:
+    image: ghcr.io/ggml-org/whisper.cpp:main-cuda
+    command: ["whisper-server", "--host", "0.0.0.0", "-m", "/models/ggml-base.bin"]
+    container_name: whisper
+    ports:
+      - "8080:8080"
+    volumes:
+      - "~/.whisper:/models"
+    devices:
+      - "nvidia.com/gpu=all"
+
   nanobot-gateway:
     container_name: nanobot-gateway
     <<: *common-config
