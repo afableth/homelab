@@ -103,6 +103,7 @@
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.graphics.enable = true;
+  hardware.nvidia-container-toolkit.enable = true;
 
   system.stateVersion = "26.05"; # DON'T CHANGE!
 
