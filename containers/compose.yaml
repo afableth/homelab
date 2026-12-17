@@ -20,9 +20,9 @@ x-common-config: &common-config
     - no-new-privileges:true
 
 services:
-  memos:
+  memos-server:
     image: docker.io/neosmemo/memos:stable
-    container_name: memos
+    container_name: memos-server
     ports:
       - "5230:5230"
     volumes:
@@ -107,6 +107,7 @@ services:
       - net_admin
       - net_raw
     restart: unless-stopped
+
 networks:
   homelab:
     driver: bridge
