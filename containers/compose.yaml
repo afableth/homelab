@@ -108,7 +108,7 @@ services:
       - net_raw
     restart: unless-stopped
 
-  hermes-mama:
+  hermes-server-mama:
     image: nousresearch/hermes-agent:latest
     command: ["gateway", "run"]
     volumes:
