@@ -120,6 +120,8 @@ services:
       - ~/.hermes-mama:/opt/data
     ports:
       - "9120:9120"
+    environment:
+      STT_OPENAI_BASE_URL: "http://whisper:8080/v1"
 
   tailscale-hermes-mama:
     image: tailscale/tailscale:latest
