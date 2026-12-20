@@ -29,6 +29,21 @@ services:
       - "/home/poske/.local/share/memos:/var/opt/memos"
     restart: unless-stopped
 
+  tailscale-memos:
+    image: tailscale/tailscale:latest
+    container_name: tailscale-memos
+    hostname: memos
+    environment:
+      - TS_STATE_DIR=/var/lib/tailscale
+    env_file:
+      - .env
+    volumes:
+      - ~/.tailscale/memos:/var/lib/tailscale
+    cap_add:
+      - net_admin
+      - net_raw
+    restart: unless-stopped
+
   radicale:
     image: ghcr.io/kozea/radicale:latest
     user: root
@@ -88,21 +103,6 @@ services:
       - .env
     volumes:
       - ./.tailscale/nanobot:/var/lib/tailscale
-    cap_add:
-      - net_admin
-      - net_raw
-    restart: unless-stopped
-
-  tailscale-memos:
-    image: tailscale/tailscale:latest
-    container_name: tailscale-memos
-    hostname: memos
-    environment:
-      - TS_STATE_DIR=/var/lib/tailscale
-    env_file:
-      - .env
-    volumes:
-      - ~/.tailscale/memos:/var/lib/tailscale
     cap_add:
       - net_admin
       - net_raw
